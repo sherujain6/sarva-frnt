@@ -1,0 +1,58 @@
+<%- include('partials/header') %>
+<section class="grid two">
+  <div class="card">
+    <h2>Add Category</h2>
+    <form method="POST" action="/categories" class="stack">
+      <label>
+        Category name
+        <input type="text" name="name" required />
+      </label>
+      <label>
+        Description (optional)
+        <textarea name="description" rows="3"></textarea>
+      </label>
+      <label>
+        Category image URL (optional)
+        <input type="text" name="image_url" placeholder="/media/library/..." />
+      </label>
+      <button type="submit">Create Category</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Categories</h2>
+    <div class="table categories">
+      <div class="row header">
+        <span>Name</span>
+        <span>Slug</span>
+        <span>Image</span>
+        <span>Actions</span>
+      </div>
+      <% if (categories.length === 0) { %>
+        <div class="row empty">No categories created yet.</div>
+      <% } %>
+      <% categories.forEach((category) => { %>
+        <div class="row">
+          <span>
+            <strong><%= category.name %></strong>
+            <small><%= category.description || '-' %></small>
+          </span>
+          <span><%= category.slug %></span>
+          <span>
+            <% if (category.image_url) { %>
+              <img class="thumb" src="<%= category.image_url %>" alt="<%= category.name %>" />
+            <% } else { %>
+              <small>No image</small>
+            <% } %>
+          </span>
+          <span class="actions">
+            <a class="link" href="/categories/<%= category.id %>/edit">Edit</a>
+            <form method="POST" action="/categories/<%= category.id %>/delete">
+              <button class="danger" type="submit">Delete</button>
+            </form>
+          </span>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+<%- include('partials/footer') %>

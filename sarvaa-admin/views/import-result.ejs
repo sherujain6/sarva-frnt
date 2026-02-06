@@ -1,0 +1,11 @@
+<%- include('partials/header') %>
+<section class="card">
+  <h2>Import Complete</h2>
+  <p><strong><%= created %></strong> products created.</p>
+  <p><strong><%= skipped %></strong> products skipped (already existed).</p>
+  <div class="actions">
+    <a class="link" href="/products">View products</a>
+    <a class="link" href="/import">Run again</a>
+  </div>
+</section>
+<%- include('partials/footer') %>

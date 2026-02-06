@@ -1,0 +1,24 @@
+<%- include('partials/header') %>
+<section class="card">
+  <h2>Import Products From Local Folders</h2>
+  <p>
+    This will scan your existing folders in <code>/home/khushjain/website</code> and create
+    products automatically.
+  </p>
+  <ul class="bullet">
+    <li>Bracelet → Bracelets</li>
+    <li>Kada → Kada</li>
+    <li>Necklace → Necklaces</li>
+    <li>Pendant → Pendants</li>
+    <li>Pendants with tops → Pendant Sets</li>
+    <li>Tops → Tops</li>
+  </ul>
+  <p>
+    Default pricing will alternate between Direct MRP and Weight + Making % to ensure both
+    pricing modes are available.
+  </p>
+  <form method="POST" action="/import">
+    <button type="submit">Run Import</button>
+  </form>
+</section>
+<%- include('partials/footer') %>

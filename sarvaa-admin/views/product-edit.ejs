@@ -1,0 +1,103 @@
+<%- include('partials/header') %>
+<section class="card">
+  <div class="section-head">
+    <div>
+      <h2>Edit Product</h2>
+      <p>Computed price: <strong><%= computedPrice %></strong> (Silver: INR <%= silverPrice %>/g)</p>
+    </div>
+    <a class="link" href="/products">Back to products</a>
+  </div>
+
+  <form method="POST" action="/products/<%= product.id %>" class="stack" enctype="multipart/form-data">
+    <div class="grid two">
+      <label>
+        Product name
+        <input type="text" name="name" value="<%= product.name %>" required />
+      </label>
+      <label>
+        Category
+        <select name="category_id" required>
+          <% const hasCategory = categories.some((category) => category.id === product.category_id); %>
+          <% if (!hasCategory) { %>
+            <option value="" selected>Unassigned — choose category</option>
+          <% } %>
+          <% categories.forEach((category) => { %>
+            <option value="<%= category.id %>" <%= category.id === product.category_id ? 'selected' : '' %>>
+              <%= category.name %>
+            </option>
+          <% }) %>
+        </select>
+      </label>
+    </div>
+
+    <label>
+      Description
+      <textarea name="description" rows="3"><%= product.description || '' %></textarea>
+    </label>
+
+    <div class="pricing-toggle">
+      <label>
+        <input type="radio" name="pricing_mode" value="mrp" <%= product.pricing_mode === 'mrp' ? 'checked' : '' %> />
+        Direct MRP
+      </label>
+      <label>
+        <input type="radio" name="pricing_mode" value="weight" <%= product.pricing_mode === 'weight' ? 'checked' : '' %> />
+        Weight + Making %
+      </label>
+    </div>
+
+    <div class="grid two pricing-fields" data-pricing="mrp" style="<%= product.pricing_mode === 'mrp' ? '' : 'display:none;' %>">
+      <label>
+        MRP (INR)
+        <input type="number" name="mrp" step="0.01" value="<%= product.mrp || '' %>" />
+      </label>
+      <label>
+        Stock status
+        <select name="stock_status">
+          <option value="in_stock" <%= product.stock_status === 'in_stock' ? 'selected' : '' %>>In stock</option>
+          <option value="sold_out" <%= product.stock_status === 'sold_out' ? 'selected' : '' %>>Sold out</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="grid three pricing-fields" data-pricing="weight" style="<%= product.pricing_mode === 'weight' ? '' : 'display:none;' %>">
+      <label>
+        Weight (grams)
+        <input type="number" name="weight_g" step="0.01" value="<%= product.weight_g || '' %>" />
+      </label>
+      <label>
+        Making charge (%)
+        <input type="number" name="making_charge_pct" step="0.01" value="<%= product.making_charge_pct || '' %>" />
+      </label>
+      <label>
+        Stock status
+        <select name="stock_status">
+          <option value="in_stock" <%= product.stock_status === 'in_stock' ? 'selected' : '' %>>In stock</option>
+          <option value="sold_out" <%= product.stock_status === 'sold_out' ? 'selected' : '' %>>Sold out</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="grid two">
+      <label>
+        Inventory (optional)
+        <input type="number" name="inventory" min="0" value="<%= product.inventory ?? '' %>" />
+      </label>
+      <label>
+        Image URL (optional)
+        <input type="text" name="image_url" value="<%= product.image_url || '' %>" />
+      </label>
+    </div>
+
+    <label>
+      Upload image (optional)
+      <input type="file" name="image" accept="image/*" />
+    </label>
+
+    <div class="actions">
+      <button type="submit">Save Changes</button>
+      <a class="link" href="/products">Cancel</a>
+    </div>
+  </form>
+</section>
+<%- include('partials/footer') %>

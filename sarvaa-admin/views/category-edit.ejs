@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+<section class="card">
+  <h2>Edit Category</h2>
+  <form method="POST" action="/categories/<%= category.id %>" class="stack">
+    <label>
+      Category name
+      <input type="text" name="name" value="<%= category.name %>" required />
+    </label>
+    <label>
+      Description
+      <textarea name="description" rows="3"><%= category.description || '' %></textarea>
+    </label>
+    <label>
+      Category image URL (optional)
+      <input type="text" name="image_url" value="<%= category.image_url || '' %>" />
+    </label>
+    <div class="actions">
+      <button type="submit">Save Changes</button>
+      <a class="link" href="/categories">Cancel</a>
+    </div>
+  </form>
+</section>
+<%- include('partials/footer') %>

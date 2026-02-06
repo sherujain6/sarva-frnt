@@ -1,0 +1,23 @@
+node_modules/
+**/node_modules/
+.env
+**/.env
+.DS_Store
+dist/
+**/dist/
+build/
+**/build/
+.vite/
+**/.vite/
+coverage/
+**/coverage/
+*.log
+**/*.log
+/package-lock.json
+Bracelet/
+Kada/
+Necklace/
+Pendant/
+Pendants with tops/
+Tops/
+letscoe/public/media/

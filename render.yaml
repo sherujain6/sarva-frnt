@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: sarvaa-admin
+    env: node
+    plan: free
+    region: oregon
+    rootDir: sarvaa-admin
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_BUCKET
+        value: "sarvaa-images"
+      - key: IMPORT_LIMIT
+        value: "5"
